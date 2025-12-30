@@ -1,0 +1,53 @@
+ Q. JSP/SERVLET?
+ A. JSP and Servlet are the server side programs to produce dynamic response on a client request. these are written in java langauge.
+
+ Q. What is Web Application; 
+ A. The Application that is accessed by a web browser(Chrome , FireFox , IE) using HTTP protocol is called a web application .
+
+ Q. What is HTML(Hyper Text Markup language);
+ A. HTML is markup language that contains markup tags . It is used to develop web application pages .
+
+ Q. What is HTTP(Hyper Text Transfer Protocol);
+ A. HTTP is anapplication communication protocol between server and client .
+
+ *  ClientHTTP requestcontains: 
+ 1. HTTP Method: It is the way by which a request is submitted. Methods are GET , POST ,PUT , DELETE, Default is Get.
+ 2. URI: It is the location of page to be accessed.
+ 3. Form Parameters: It is user input data for example user id and password when you submit login form. 
+
+ *  ServerHTTP response contains: 
+ 1. Status Code : Some of the  well-known status codes are 200 for success, 404for "Not Found" and 403 for "Access Forbidden".
+ 
+
+ Q. What is URL(Universal Resource Locator)
+ A. URL is used to locate a resource on the web server.
+
+ Q. What is Web Container(Server); 
+ A. Container is responsible to compile, execute and manage lifecycle of server resources.Tomcat is a web server.
+ 
+ *Web container perfoms following opertions: 
+     ● Communication Support:
+     It provides an easy way of communication between the server and client. You do not need to create sockets to exchange messages over the network. 
+     You do not have to worry about that communication; you can only concentrate on your application/business logic.
+
+     ● Lifecycle Management:
+     Container manages the life cycle of a servlet. Container takes care of loading the servlets into memory, initializing servlets, invoking servlet methods and destroying them.
+     It creates only one instance of a servlet in its lifetime.
+
+    ● Multithreading Support:
+       Container creates new thread for every request to the servlet and when it's processed the thread dies.
+
+    ● JSP Support:
+      Every JSP in the application is compiled by the container and converted into servlet and then container manages them like other servlets.
+
+    ● Miscellaneous:
+      Web container manages the resource pool, does memory optimizations, runs garbage collector, provides security configurations, 
+      supports multiple applications, provides hot-deployment and several other tasks behind the scene that makes developer’s life easier.
+
+   ●  Other popular J2EE well-known containers are:
+      1. JBOSS.
+      2. Weblogic.
+      3. Jetty.
+      4. WebsPhere.
+
+ 

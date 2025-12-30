@@ -1,0 +1,140 @@
+          ========================  =================================SQLblog questions=========================================================
+SQL - Views  
+
+1) It is a virtual table
+2) It is associated to one or more tables
+3) Tables can be updated by its Views (updatable views )
+
+		                           
+
+Q. What are SQL, DDL (Data Definition Language) and DML (Data Manipulation Language) statements?
+
+A. SQL - SQL is a standard programming language used to manage and manipulate relational database. It allows for querying, updating, and managing data.
+   DDL - DDL statements are used to define and manage all objects in a database, such as tables, indexes, and views.  Create, Alter, Drop.
+1 CREATE: To create a new table or database object.
+2 ALTER: To modify an existing database object.
+3 DROP: To delete an existing database object.
+4 TRUNCATE: To remove all records from a table, but not the table itself
+   
+  DML - DML statements are used to manage data within schema objects. Common DML commands include:
+
+                  SELECT: To retrieve data from a database.
+                  INSERT: To insert new data into a table.
+                  UPDATE: To modify existing data in a table.
+                  DELETE: To remove data from a table.
+
+   DCL - DCL statements are used to control access to a database and its objects. DCL stands for Data Control Language.
+   
+Q. What is equi-join?
+A. An equi-join is a type of join that combines rows from two or more tables based on a common column or set of columns, where the condition is based on equality.
+
+Q. What is outer join?
+A. An outer join is a type of join that returns all rows from one table and matched rows from another. 
+If there is no match, the results is NULL on the side of the table that doesn't have a match. there are types of outer join 
+
+Left Outer Join: Returns all rows from the left table and matched rows from the right table.
+
+Right Outer Join: Returns all rows from the right table and matched rows from the left table.
+
+Full Outer Join: Returns rows when there is a match in one of the tables. Returns NULL on the side that does not have a match.
+
+
+Q. What is inner join? 
+A. An inner join returns rows when there is a match in both tables being joined. It is the most common type of join.
+
+Q. What are left-join and right-join?
+A. Left-join - A left-join returns all rows from left table, and matched rows from the right table. If no match is found, 
+     NULL values are returns for columns from right table.
+   Right-join - A right-join returns all rows from right table, and matched rows from the left table. 
+    If no match is found, NULL values are returns for columns from left table.
+
+Q. What is an index?
+A. Index is a pointer to table row in ascending and descending orders. One index can be applied to one or more columns. One table may have one or more indexes.
+
+Q. What is trigger?
+A. Trigger is a special kind of stored procedure that is called on SQL query events.
+
+Q. On which events a trigger is called?
+A. Before Insert, After Insert, Before Update, After Update, Before Delete, After Delete
+
+Q. What is a view?
+A. View are responsibe to render the graphical user interface.
+
+Q. What is the disadvantage of stored procedure?
+A. It will make Application database dependent.          OR
+   Complex Debugging and Testing, Performance Issues, Maintenance Challenges, Tight Coupling with the Database, Security Concerns, Development Speed, 
+    Dependency on Database Server Resources.
+
+Q. In which case business logic are written in stored procedure?
+A. Business logic is within store procedure in database application for several reasons:
+   1. Performance Optimization.
+   2. Reduced Network Traffic.
+   3. Data Integrity.
+   4. Security
+   5. Reuse and Manitainability.
+
+Q. What is the primary key?
+A. It is a unique key, identify a record in table.
+
+Q. What is a composite key?
+A. It is a primary key that consists of multiple columns.
+
+Q. What is Unique Key?
+A. Unique key is Uniqueness, Nullability.
+ What is normalization?
+Ans: Achieve atomic columns, primary key,  and removing data redundancy is called normalization. 
+
+Q: How many types of normalization forms are available?
+A: There are  3 Normalization Forms and the rest are Boyce and Codd Normalization rules.
+a) 1NF - Each column in a table must have atomic values.  Atomic value can not be divided.
+b) 2NF - Each Table should have Primary Key
+c) 3NF- Data redundancy should be removed with help of Primary Key and  Foreign Key
+d) Boyce and Codd Normal Form (BCNF)
+
+Q:  What is the atomic value?
+A: A value like an atom that can not be further divided.  Like "name" can be divided into "first name" and "last name" but "first name" can not be divided further. 
+ Or address can be divided into address, city, state, country.
+
+Q: What is De-normalization?
+Ans: When we deviate from normalization and duplicate the data (data redundancy) in multiple tables then it is De-normalization.     
+
+Q: When do you use de-normalization?
+Ans:  For optimizing time-critical report performance de-normalization is used.  It will increase the report response time.
+
+Q: Why does de-normalization save time?
+Ans: Since tables have dependent duplicate data, getting data from a table reduces join queries.
+ 
+
+
+
+JDBC Stored/ Procedure  
+
+Q: How do you call Stored Procedure and Function from JDBC?
+A: We execute it using CallableStatement.
+
+Q: What is the function of registerOutParameter() method in CallableStatement?
+A:  Registers the OUT parameter with the specified name to the given JDBC type and type name.
+
+Q: What is the disadvantage of Stored Procedure and Functions?
+A: It will make Application Database  Dependent
+
+Q: When do you use Stored Procedure and Function in your application?
+A: It is used for reporting purposes.  Sometimes Reports need high performance so we write Stored Procedure/Function to created reports.
+
+
+
+SQL - Second Highest Salary    
+
+Q: How do you get the second highest salary of an Employee in SQL query
+
+A: We can write a sub-query to achieve the result
+
+SELECT MAX(SALARY) FROM EMPLOYEE WHERE SALARY <  (SELECT MAX(SALARY) FROM EMPLOYEE)
+
+SELECT MAX(SALARY) FROM EMPLOYEE WHERE SALARY NOT IN (SELECT MAX(SALARY) FROM EMPLOYEE) 
+
+The first sub-query in the WHERE clause will return the MAX SALARY in the table, the main query SELECT’s the MAX SALARY from the results which doesn’t have the highest SALARY.
+
+
+
+  

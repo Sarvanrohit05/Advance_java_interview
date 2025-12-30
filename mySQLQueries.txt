@@ -1,0 +1,407 @@
+
+
+                   1.=====================INNER JOIN===================================
+
+
+mysql> create table dept (id int primary key , dept_name varchar(50));
+
+mysql> insert into dept values(1 , 'HR');
+
+mysql> insert into dept values(2 , 'IT');
+
+mysql> insert into dept values(3 , 'Finance');
+
+mysql> insert into dept values(4 , 'Marketing');
+
+
+mysql> insert into emp values(1 , 'rohit' , 7000);
+                                     
+mysql> insert into emp values(2 , 'mohit' , 76000);
+
+mysql> insert into emp values(4 , 'golu' , 700);
+
+mysql> select*from emp ;
++----+-------+--------+
+| id | name  | salary |
++----+-------+--------+
+|  1 | rohit |   7000 |
+|  2 | mohit |  76000 |
+|  4 | golu  |    700 |
++----+-------+--------+
+
+mysql> select*from dept;
++----+-----------+
+| id | dept_name |
++----+-----------+
+|  1 | HR        |
+|  2 | IT        |
+|  3 | Finance   |
+|  4 | Marketing |
++----+-----------+
+
+mysql> select*from emp INNER JOIN dept  ON emp.id= dept.id;
++----+-------+--------+----+-----------+
+| id | name  | salary | id | dept_name |
++----+-------+--------+----+-----------+
+|  1 | rohit |   7000 |  1 | HR        |
+|  2 | mohit |  76000 |  2 | IT        |
+|  4 | golu  |    700 |  4 | Marketing |
++----+-------+--------+----+-----------+
+Yeh join dono tables ke common data ko fetch karta hai jahan emp aur department table ke records id aur dept_id par match karte hain.
+
+QUERY:- SELECT * FROM emp INNER JOIN department ON emp.id = department.dept_id;
+
+Output Explanation:- Yeh query sirf un rows ko return karegi jahan emp.id aur department.dept_id ke values match karte hain. Sirf common records dikhaye jayenge.
+  
+
+==========================================================LEFT JOIN========================================================================
+
+mysql> select*from emp left join dept on emp.id = dept.id ;
++----+-------+--------+------+-----------+
+| id | name  | salary | id   | dept_name |
++----+-------+--------+------+-----------+
+|  1 | rohit |   7000 |    1 | HR        |
+|  2 | mohit |  76000 |    2 | IT        |
+|  4 | golu  |    700 |    4 | Marketing |
+|  7 | sagar |   NULL | NULL | NULL      |
++----+-------+--------+------+-----------+
+Yeh join emp table ke sabhi records ko dikhata hai, chahe department table mein matching data ho ya na ho. Agar department mein matching record nahi hai, to uski jagah NULL aayega.
+
+
+QUERY:- SELECT * FROM emp LEFT JOIN department ON emp.id = department.dept_id;
+
+Output Explanation:- Yeh query emp table ke sabhi records ko fetch karti hai, aur agar department table mein matching dept_id nahi milta, to unke corresponding columns ke liye NULL dikhaya jaayega.
+
+
+====================================================RIGHT JOIN====================================================================
+mysql> select*from emp right join dept on emp.id= dept.id ;
++------+-------+--------+----+-----------+
+| id   | name  | salary | id | dept_name |
++------+-------+--------+----+-----------+
+|    1 | rohit |   7000 |  1 | HR        |
+|    2 | mohit |  76000 |  2 | IT        |
+| NULL | NULL  |   NULL |  3 | Finance   |
+|    4 | golu  |    700 |  4 | Marketing |
++------+-------+--------+----+-----------+
+Yeh join department table ke sabhi records ko dikhata hai, chahe emp table mein matching data ho ya na ho. Agar emp mein matching record nahi hai, to uski jagah NULL aayega.
+
+
+QUERY:- SELECT * FROM emp RIGHT JOIN department ON emp.id = department.dept_id;
+
+Output Explanation:- Yeh query department table ke sabhi records ko fetch karti hai, aur agar emp table mein matching id nahi milta, to unke corresponding columns ke liye NULL dikhaya jaayega.
+============================================FULL JOIN/OUTER JOIN==========================================================================================
+mysql> select*from emp left join dept on emp.id=dept.id union select*from emp right join dept on emp.id=dept.id ;
++------+-------+--------+------+-----------+
+| id   | name  | salary | id   | dept_name |
++------+-------+--------+------+-----------+
+|    1 | rohit |   7000 |    1 | HR        |
+|    2 | mohit |  76000 |    2 | IT        |
+|    4 | golu  |    700 |    4 | Marketing |
+|    7 | sagar |   NULL | NULL | NULL      |
+| NULL | NULL  |   NULL |    3 | Finance   |
++------+-------+--------+------+-----------+
+MySQL mein direct FULL JOIN support nahi hota, lekin UNION ka istemal karke full outer join ka kaam kar sakte hain. Yeh query sabhi rows ko emp aur department table se laati hai, chahe match ho ya na ho.
+
+QUERY:- select * from emp left join department on emp.id = department.dept_id  union select * from emp right join department on emp.id = department.dept_id ;
+
+Output Explanation: Yeh query sabhi rows ko return karegi jo emp ya department tables mein hain. Agar matching row nahi hoti, to NULL values fill ki jaayengi.
+==============================================================FULL JOIN ALTERNATE================================================================
+mysql> select*from  emp left join dept on emp.id =dept.id  where  dept.id is null union select* from emp right join dept  on emp.id =dept.id where emp.id is null ;
++------+-------+--------+------+-----------+
+| id   | name  | salary | id   | dept_name |
++------+-------+--------+------+-----------+
+|    7 | sagar |   NULL | NULL | NULL      |
+| NULL | NULL  |   NULL |    3 | Finance   |
++------+-------+--------+------+-----------+
+2 rows in set (0.00 sec)
+Yeh query un rows ko fetch karti hai jo sirf emp ya sirf department table mein hain, lekin dono mein nahi hain. Yeh unmatched rows ko dikhati hai.
+
+ 
+QUERY:- select * from emp left join department on emp.id = department.dept_id  where department.dept_id  is null union select * from emp right join department on emp.id = department.dept_id where emp.id is null;
+
+Output Explanation:- Yeh query un rows ko return karegi jo sirf ek table mein hain, matlab jo emp table mein hain par department mein nahi, ya phir jo department mein hain par emp mein nahi.
+
+
+
+
+
+
+===================================================MARKSHEET QUERIESSSSS================================================================mysql> create table marksheet(id int primary key , rollno int ,  name varchar(50) , physics int , chemistry int , maths int);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into marksheet values (1 , 101 , 'rohit' , 56 , 76 , 78);
+
+mysql> insert into marksheet values (2 , 102 , 'ragnar' , 16 , 36 , 88);
+
+mysql> insert into marksheet values (3 , 103 , 'jon snow' , 46 , 96 , 18);
+
+mysql> insert into marksheet values (4 , 104 , 'robb stark' , 15 , 69 , 87);
+
+mysql> select*from marksheet ;
++----+--------+------------+---------+-----------+-------+
+| id | rollno | name       | physics | chemistry | maths |
++----+--------+------------+---------+-----------+-------+
+|  1 |    101 | rohit      |      56 |        76 |    78 |
+|  2 |    102 | ragnar     |      16 |        36 |    88 |
+|  3 |    103 | jon snow   |      46 |        96 |    18 |
+|  4 |    104 | robb stark |      15 |        69 |    87 |
++----+--------+------------+---------+-----------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select*,(physics+chemistry+maths)as total from marksheet ;
++----+--------+------------+---------+-----------+-------+-------+
+| id | rollno | name       | physics | chemistry | maths | total |
++----+--------+------------+---------+-----------+-------+-------+
+|  1 |    101 | rohit      |      56 |        76 |    78 |   210 |
+|  2 |    102 | ragnar     |      16 |        36 |    88 |   140 |
+|  3 |    103 | jon snow   |      46 |        96 |    18 |   160 |
+|  4 |    104 | robb stark |      15 |        69 |    87 |   171 |
++----+--------+------------+---------+-----------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select*,(physics+chemistry+maths)as total from  marksheet order by total ;
++----+--------+------------+---------+-----------+-------+-------+
+| id | rollno | name       | physics | chemistry | maths | total |
++----+--------+------------+---------+-----------+-------+-------+
+|  2 |    102 | ragnar     |      16 |        36 |    88 |   140 |
+|  3 |    103 | jon snow   |      46 |        96 |    18 |   160 |
+|  4 |    104 | robb stark |      15 |        69 |    87 |   171 |
+|  1 |    101 | rohit      |      56 |        76 |    78 |   210 |
++----+--------+------------+---------+-----------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select*,(physics+chemistry+maths)as total from  marksheet order by total desc;
++----+--------+------------+---------+-----------+-------+-------+
+| id | rollno | name       | physics | chemistry | maths | total |
++----+--------+------------+---------+-----------+-------+-------+
+|  1 |    101 | rohit      |      56 |        76 |    78 |   210 |
+|  4 |    104 | robb stark |      15 |        69 |    87 |   171 |
+|  3 |    103 | jon snow   |      46 |        96 |    18 |   160 |
+|  2 |    102 | ragnar     |      16 |        36 |    88 |   140 |
++----+--------+------------+---------+-----------+-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select*,(physics+chemistry+maths)as total from  marksheet order by total desc limit 0 , 3;
++----+--------+------------+---------+-----------+-------+-------+
+| id | rollno | name       | physics | chemistry | maths | total |
++----+--------+------------+---------+-----------+-------+-------+
+|  1 |    101 | rohit      |      56 |        76 |    78 |   210 |
+|  4 |    104 | robb stark |      15 |        69 |    87 |   171 |
+|  3 |    103 | jon snow   |      46 |        96 |    18 |   160 |
++----+--------+------------+---------+-----------+-------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select*,(physics+chemistry+maths)as total from  marksheet where physics >=33 and chemistry >= 33 and maths>=33 order by total desc limit 0 ,3 ;
++----+--------+-------+---------+-----------+-------+-------+
+| id | rollno | name  | physics | chemistry | maths | total |
++----+--------+-------+---------+-----------+-------+-------+
+|  1 |    101 | rohit |      56 |        76 |    78 |   210 |
++----+--------+-------+---------+-----------+-------+-------+
+
+=========================================== TRRIGERSSSS =============================================================================
+why we use triggerss 
+jese hum employee ki manually salary add karte hai ab multiple employess ek sath ate hai to sabko manualy karna mushkil hota hai 
+to is condtion se bachne ke liye hum ek emp table humari main ekhte hai jisme emp add hote than ek or table bnate hai 
+account name ki to jab bhi koi employee add hoga to uski sallry automatic insert ho ayegi  triggers ki help se .....
+
+DELETE DYNAMIC TRIGERR 
+PROCCESS : > create emp table provide atirbute and vLUES and create another table user provide just attribute not values 
+
+mysql> use advancejava;
+Database changed
+mysql> drop table emp ;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> drop table user;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> create table emp (id int , name varchar(30));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table user (id int , name varchar(30));
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into emp values(1 , 'rohit');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into emp values(2 , 'mohit');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select*from emp ;
++------+-------+
+| id   | name  |
++------+-------+
+|    1 | rohit |
+|    2 | mohit |
++------+-------+
+2 rows in set (0.00 sec)
+
+mysql> delimiter //
+mysql> create trigger after_emp_delete
+    -> after delete on emp
+    -> for each row
+    -> begin
+    -> insert into user(id , name)
+    -> values(old.id , old.name);
+    -> end //
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> delimiter ;
+mysql> delete from emp where id = 1 ;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select*from emp ;
++------+-------+
+| id   | name  |
++------+-------+
+|    2 | mohit |
++------+-------+
+1 row in set (0.00 sec)
+
+ 
+:> in this if we dele te IN  emp id record than it will  save in another table user .........
+
+===========================================================INSERT TRIGGERS====================================================================================
+mysql> DELIMITER //
+mysql>
+mysql> CREATE TRIGGER after_emp_insert
+    -> AFTER INSERT ON emp
+    -> FOR EACH ROW
+    -> BEGIN
+    ->     INSERT INTO user(id, name, salary)
+    ->     VALUES (NEW.id, NEW.name, NEW.salary);
+    -> END //
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> DELIMITER ;
+
+:> IN THIS if we add value in emp table than  same value will stored in another table user....
+
+
+
+=================================Procedure====================================================================
+==============================
+* Stored procedure (in)..
+==============================
+
+mysql> delimiter &&
+mysql> create procedure empIn(in  c int)
+    -> begin
+    -> select*from emp where id = c;
+    -> end &&
+Query OK, 0 rows affected (0.03 sec)
+mysql> delimiter ;
+mysql> call empIn(@input);
+Empty set (0.02 sec)
+
+============================================INDEX QUERY================================================================
+mysql> create index idx_name on emp(name);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+Query OK, 0 rows affected (0.02 sec)
+======================================
+Stored peocedure (out)
+======================================
+mysql> delimiter &&
+mysql> create procedure empOut(out c int)
+    -> begin
+    -> select salary into c from emp where id = 1 ;
+    -> end &&
+Query OK, 0 rows affected (0.00 sec)
+    -> delimiter
+    -> select@output ;
+==================================
+Stored procedure (INOut)
+====================================
+mysql> delimiter &&
+mysql> create procedure empInOut(inout c int)
+    -> begin
+    -> select salary into c from emp where id = c ;
+    -> end &&
+Query OK, 0 rows affected (0.00 sec)
+mysql> delimiter ;
+
+mysql> set @inout = 1 ;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> call empInOut(@inout)
+    mysql> select @inout ;
++--------+ 
+| @inout |
++--------+
+|      1 |
++--------+
+1 row in set (0.00 sec)
+==================================================
+           Strored Function
+===============================arw===================
+mysql> delimiter &&
+mysql> create function square(num int)
+    -> returns int
+    -> deterministic
+    -> begin
+    -> declare result int ;
+    -> set result = num*num ;
+    -> return result ;
+    -> end &&
+Query OK, 0 ro ws affected (0.01 sec)
+ 
+mysql>  delimiter ;
+mysql> select square
+    mysql> select square(10);
++------------+
+| square(10) |
++------------+
+|        100 |
++------------+
+1 row in set (0.00 sec)
+===========================Blog Exception====================================================================
+mysql> DELIMITER $$
+mysql>
+mysql> CREATE PROCEDURE insert_emp_simple(
+    ->     IN p_id INT,
+    ->     IN p_name VARCHAR(50),
+    ->     IN p_salary INT
+    -> )
+    -> BEGIN
+    ->     DECLARE msg1 VARCHAR(100);
+    ->     DECLARE msg2 VARCHAR(100);
+    ->     DECLARE emp_count INT DEFAULT 0;
+    ->
+    ->     -- Check if employee with same ID already exists
+    ->     SELECT COUNT(*) INTO emp_count FROM emp WHERE id = p_id;
+    ->
+    ->     IF emp_count > 0 THEN
+    ->         SET msg1 = CONCAT('Duplicate ID ', p_id, ' found. Insert skipped.');
+    ->         SET msg2 = 'No changes made.';
+    ->     ELSE
+    ->         -- Insert employee
+    ->         INSERT INTO emp(id, name, salary)
+    ->         VALUES (p_id, p_name, p_salary);
+    ->
+    ->         SET msg1 = CONCAT('Employee ', p_name, ' inserted successfully.');
+    ->         SET msg2 = 'Operation completed.';
+    ->     END IF;
+    ->
+    ->     -- Print messages
+    ->     SELECT msg1 AS Message1, msg2 AS Message2;
+    ->
+    -> END $$
+ERROR 1304 (42000): PROCEDURE insert_emp_simple already exists
+mysql>
+mysql> DELIMITER ;
+mysql>
+mysql> CALL insert_emp_simple(8, 'Rohit', 7000);
++---------------------------------------+----------------------+
+| Message1                              | Message2             |
++---------------------------------------+----------------------+
+| Employee Rohit inserted successfully. | Operation completed. |
++---------------------------------------+----------------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+

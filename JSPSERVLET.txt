@@ -1,0 +1,259 @@
+ServletContext vs ServletConfig  
+
+ServletContext
+
+ServletContext is a single object created for all Servlets for a Web Server.
+
+ It can be retrieved by getServletContext method in a Servlet and can be accessed by ‘application’ implicit object in JSPs.
+ ServletContext defines a set of methods to communicate with the container and can be used to store application-level objects.
+ You can specify param-value pairs for ServletContext object in <context-param> tags in web.XML file.
+ 
+Example code:
+<context-param>
+<param-name>globalVariable</param-name>
+<param-value>javapapers.com</param-value>
+</context-param>
+
+You can also set data into ServletContext object from Server and JSP using setAttribute() method: 
+
+ServletContext application = getServletContext();
+applicaiton.setAttribute("dbLogin","sunilOS");
+
+ServletConfig
+
+An instance of ServletConfig is created for each Servlet.  It is used to pass initialization parameters to Servlet by Container using web.xml file.
+
+It can be retrieved by getServletConfig method in a Servlet and can be accessed by ‘config’ implicit object in JSPs.
+ Initialization parameters are defined in Deployment Descriptor web.xml.
+
+<servlet>
+<servlet-name>ServletConfigTest</servlet-name>
+<servlet-class>com.javapapers.ServletConfigTest</servlet-class>
+<init-param>
+<param-name>topic /url</param-name>	
+<param-value>Difference between ServletConfig and ServletContext/com.mysql.cj.driver.jdbc</param-value>
+</init-param>
+</servlet>
+
+FAQ
+
+Q How do you access ServletContext object in a JSP?
+A: Using application implicit object 
+ 
+Q How do you access ServletConfig object in a JSP?
+A: Using config implicit object 
+
+Q: How do you store a value in the ServletContext object
+A: using application.setAttribute() method 
+
+Q: How do you store a value in the ServletConfig object
+A: Using <init-param> tag in web.xml
+ 
+Q: If you store data into ServletContext object then how many users of the application can access this data? 
+A: All users can access it.	
+
+JSP - What is CSS?  
+
+Q: Why do you use CSS?
+A: Cascading Style Sheets (CSS) is a style sheet language used to define the Look and Feel of HTML pages.
+
+Its most common application is to style web pages written in HTML and XHTML, but the language can also be applied to any kind of XML document, 
+including plain XML, SVG, and XUL.
+
+XHTML:eXtensible HyperText Markup Language.
+
+XML: eXtensible Markup Language.
+
+SVG:Scalable Vector Graphics.
+
+XUL:XML User Interface Language.
+
+Q: How can you include a .css file in a JSP or HTML
+A: Use <link> tag inside <head>. Example.
+
+<HEAD> 
+<link rel="stylesheet" href="http://example.com/css/style.css" type="text/css" />
+</HEAD>
+
+Or use <style> tag
+<style> 
+h1 { color: white; background-color: orange !important; }
+h2 { color: white; background-color: green !important; }
+</style>
+
+
+Q: What is the function of <style> tag?
+A: To define custom style classes.
+
+Q: What is the function of the <link> tag?
+A: To add a CSS file
+
+Q: How do you create a class in the .css file?
+A: A class name is prefixed by a decimal point(.)  and the class body is specified by curly braces.  Class body contains look and feel properties.
+
+.error{
+  color: red
+}
+
+Q: Do you create custom CSS in your application?
+A: No, we have used Bootstrap to make our UI, Bootstrap contains CSS
+
+JSP - Filters Vs Listeners  
+
+Q: What are the differences between Filters and Listeners defined in web.xml?
+
+A: Differences between Filters and Listeners are,
+
+Filters
+Filters are called on every user request. The filter can be attached with a single JSP/Servlet or with multiple JSP/Servlet using wildcard mapping.
+Filters are configured by <FILTER> tag in web.xml.
+
+Listeners
+Listeners are event-driven and called on different server events. Events are generated when
+ServletContext is created, destroyed and the first request is received.
+Attributes are added, changed, and removed from ServletContext
+The session is created, invalidated or timed-out
+Attributes are added, changed, and removed from Session
+
+Listeners are configured by <LISTENER> tag in web.xml.
+  
+
+FAQ
+
+Q: Why do you use Filter in your application?
+A: We use a filter in our application for implementing Front Controler?
+
+Q: How do you create a filter?
+ IMPLEMENTS Filter inteaface (javax.servlet.Filter) to create filter .. Filter has three lifecycle method init(), doFilter(), destory(). Mothod do filter is
+  called on every user request . configure in web.xml 
+<filter> 
+<filter-name>testfilter(filter name)</filter-name>
+<filter-class>com.sunilos.myfilter(jis bhi pacage k andar hai filter)</filter-class>
+</filter>
+<filter-mapping>
+<filter-name>testfilter</filter-name>
+<url-pattern>/hellofilter</url-pattern>
+</filter-mapping>
+on every user request .
+Q: Can you map one filter with multiple servlets?
+Yes 
+Q: Can you map multiple filters with multiple servlets?
+Yes
+
+Q: How do you create a listener?
+  create coustum java class mySesionLister(Anything) and implements HttpSessionListner interface and using @webservlet annotaion in listner.
+  note :It has two method 1 sessionCreated() 2 sessionDestroyed(). ..
+  confgure in web.xml
+ <listener>
+ <listener-class>com.sunilo.os.listener.mysessionat</listener-class></listener>
+
+ interfaces: 1 HttpSessionListener 2 ServletRequestListener 3 HttpSessionAttributeListener.
+Q: Why did you use Filter in your application?
+A: We have made Front Control in our application using a filter.
+
+Q: What is the functionality of the Front Controller?
+A: It does authentication and authorization in our application.
+
+JSP - Single Thread Model  
+
+@Deprecated 
+
+Q: Where will you use SingleThreadModel servlets in your application?
+A: We do not use it because it is deprecated now. 
+
+Q: What is Signle Thread Model servlet.
+A: It can handl e only one request at a time.
+
+Why not declare a constructor in servlet?  
+
+Technically you can define constructors in servlet. But, the declared constructor cannot access the ServletConfig object or throw a ServletException.
+
+The init() method is used to perform servlet initialization that can use ServletConfig object.
+
+Since Container instantiates Servelet so always default constructor is called. Parameter constructors will be of no use.
+
+C reate Servlet without Java Editor  
+
+Q: How you can create a Servlet without using Java Editor or Java Wizard?
+A: You can type Servlet code in Notepad and compile it into WEB-INF/classes folder.
+See http://aj.sunrays.co.in/Home/jsp-servlet/jsp/my-first-servlet-meri-pahali-pahali-servletfor more details
+
+Load On Startup  
+
+Q: When an instance of a servlet is created?
+
+A: Instance of a Servlet is created when
+1) The server is started if the load-on-startup tag is used. Or
+2) The first client request is received at the server
+
+Q: What is the function of the load-on-startup tag?
+A:  It loads servlet at the time of server startup. Rest all servlets loaded at the time of the first client request.
+
+Q: Why do you pass an integer value to load-on-startup tag?
+A: It shows the loading order of servlets at the time of server startup.
+
+<servlet> 
+ <servlet-name></servlet-name> 
+ <servlet-class>com.sunilos.HelloServlet</servlet-class>
+ <load-on-startup>1</load-on-startup> 
+</servlet> 
+
+Servlet annotation  
+
+Q: How do you create a Servlet ?
+A: Using @WebServlet Annotation
+
+@WebServlet( name="Hello", value="/Hello",  loadOnStartup="1" , initParams="")
+
+Q: How do you load a servlet at server startup
+A: Using loadOnStartup attribute of @WebServlet annotation 
+
+@WebServlet(value="/initializeResources", loadOnStartup=1)
+
+Servlet Annotations 
+@WebInitParam:it is used to initilization paramaters to servletConfig object. 
+@WebFilter: Create a filter
+@WebListener: create a listener 
+@MultipartConfig: create a servlet that handles multi-part form data
+@ServletSecurity: it is used to define security constraint
+
+JDBC FAQ  
+
+Q: Why HTTP is called stateless protocol?                                                                                                              
+A: Because it does not remember user state. Every request is considered and fresh request?
+
+Q: What is Servlet/JSP Lifecycle?                                                                                                                     
+    init() , service() , destroy().
+
+Q: Why do you use JSP and Servlets in an application?
+as per mvc guidlines:  servlet control logics ,jsp handles UI 
+
+  Q: Why do you use Servlets as controller? 
+ as per mvc guidlines: servlet is responsible to handle logics and handle client request response ,
+
+ Q: Why do you use JSP as view?             
+ as per mvc guidlines: jsp is good for writing dynamic HTML and displaying data .
+
+Q: How many instances of a Servlet/JSP are created for handling multiple user requests?                                     
+A: Only one instance, for each user request a separate thread is created and service method is executed inside that thread.                      
+
+Q: Can you define Servlet instance/static/class attributes/variables? Is it advisable to define servlet’s instance/static/class attributes/variables? 
+yes , but  not advisible  for storing request data beacuase servlets are multithreaded . Only use them for constants or thread safe data
+
+*Session  
+Q:  Why HTTP is called stateless protocol?
+A.  Because it does not remember the user state. Every request is considered and fresh request.
+
+Q: How do you manage the state of a User?
+A: With the help of Session.
+
+Q:  How Session is tracked?
+A: Session is tracked by SessionID.
+
+Q: How session is tracked if Cookie is off?
+A: With the help of URL Rewriting.  
+      HttpServletResponse.encodeRedirectURL
+
+Q: What is URL rewriting?
+A: When Cookie is disabled in a browser that time. URL rewriting is the way to track the session.
+
